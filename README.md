@@ -3,12 +3,14 @@
 **Clutter-free career intelligence and job recommendations, built around a hybrid AI pipeline.**
 
 [![Status: In Development](https://img.shields.io/badge/status-in%20development-2563eb)](#current-development-status)
-[![License: Tecoritham Proprietary](https://img.shields.io/badge/license-Tecoritham%20Proprietary-6b7280)](LICENSE)
+[[https://img.shields.io/badge/License-MIT-blue.svg]](LICENSE)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](#tech-stack)
 [![React 18](https://img.shields.io/badge/React-18-149eca?logo=react)](#tech-stack)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](#tech-stack)
+[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white)](#tech-stack)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)](#tech-stack)
 
-SkillMint is developed and maintained under Tecoritham to bring a person's career signals and job-market context into one evidence-oriented view. It is under active development; this repository currently contains a working Next.js UI and backend scaffolding, not a production-ready career analysis service. The source is publicly visible, but it is not offered under an open-source license; use and reuse are governed by [LICENSE](LICENSE).
+SkillMint is developed and maintained under Tecoritham to bring a person's career signals and job-market context into one evidence-oriented view. It is under active development; this repository currently contains a working Next.js UI and backend scaffolding, not a production-ready career analysis service. The source is publicly visible and distributed under the MIT License.
 
 ## Overview & Why It Matters
 
@@ -87,7 +89,7 @@ Supabase and Gemini credentials are represented in `.env.example` for planned in
 Clone the repository URL provided by its host, then run:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/raeeszadah/SkillMint.git
 cd SkillMint
 npm ci
 if [ ! -f .env.local ]; then cp .env.example .env.local; fi
@@ -152,7 +154,7 @@ Milestones below are proposed engineering checkpoints, not release dates or clai
 - [ ] Add integration coverage for ownership isolation, ingestion lifecycle, and cache behavior.
 - [ ] Document deployment configuration, operational checks, and known limitations.
 
-Issue reports are welcome. Code contributions, reuse, and redistribution require prior written permission from Tecoritham under the project license. Once permission is arranged, work is most useful when it closes a checklist item, improves tests or accessibility, or documents a limitation without presenting a planned capability as available.
+Issue reports are welcome. Contributions, reuse, and redistribution are permitted under the MIT License. Work is most useful when it closes a checklist item, improves tests or accessibility, or documents a limitation without presenting a planned capability as available.
 
 ## Contributing
 
@@ -174,4 +176,4 @@ For high-risk changes to authorization, URL fetching, RLS, or prompt constructio
 
 ## License
 
-This project is licensed under Tecoritham's all-rights-reserved terms. Copyright (c) 2026 Tecoritham. Founded and engineered by Mohammad Raees, Founder & Full-Stack AI Engineer. See [LICENSE](LICENSE) for details.
+Licensed under the MIT License — Copyright (c) 2026 Tecoritham (Mohammad Raees). See [LICENSE](LICENSE) for details.
