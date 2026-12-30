@@ -3,12 +3,12 @@
 **Clutter-free career intelligence and job recommendations, built around a hybrid AI pipeline.**
 
 [![Status: In Development](https://img.shields.io/badge/status-in%20development-2563eb)](#current-development-status)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE.md)
+[![License: Tecoritham Proprietary](https://img.shields.io/badge/license-Tecoritham%20Proprietary-6b7280)](LICENSE)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](#tech-stack)
 [![React 18](https://img.shields.io/badge/React-18-149eca?logo=react)](#tech-stack)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](#tech-stack)
 
-SkillMint is being developed as a community-focused open-source project for bringing a person's career signals and job-market context into one evidence-oriented view. It is under active development; this repository currently contains a working Next.js UI and backend scaffolding, not a production-ready career analysis service. The project is licensed under the MIT License; a primary maintainer has not yet been identified in this checkout.
+SkillMint is developed and maintained under Tecoritham to bring a person's career signals and job-market context into one evidence-oriented view. It is under active development; this repository currently contains a working Next.js UI and backend scaffolding, not a production-ready career analysis service. The source is publicly visible, but it is not offered under an open-source license; use and reuse are governed by [LICENSE](LICENSE).
 
 ## Overview & Why It Matters
 
@@ -152,7 +152,7 @@ Milestones below are proposed engineering checkpoints, not release dates or clai
 - [ ] Add integration coverage for ownership isolation, ingestion lifecycle, and cache behavior.
 - [ ] Document deployment configuration, operational checks, and known limitations.
 
-Community contributions are welcome. Work is most useful when it closes a checklist item, improves tests or accessibility, or documents a limitation without presenting a planned capability as available.
+Issue reports are welcome. Code contributions, reuse, and redistribution require prior written permission from Tecoritham under the project license. Once permission is arranged, work is most useful when it closes a checklist item, improves tests or accessibility, or documents a limitation without presenting a planned capability as available.
 
 ## Contributing
 
@@ -165,8 +165,13 @@ Community contributions are welcome. Work is most useful when it closes a checkl
 
 For high-risk changes to authorization, URL fetching, RLS, or prompt construction, include the relevant security and failure-mode tests and request additional review. The detailed engineering conventions are documented in [SkillMint_Implementation_Plan.md](SkillMint_Implementation_Plan.md) and [SkillMint_Security_Threat_Model.md](SkillMint_Security_Threat_Model.md).
 
-## Maintainer & License
+## Organization & Ownership
 
-**Primary maintainer:** Not identified in the repository yet. Add the maintainer's name and profile link before publishing, for example: `[Maintainer Name](https://github.com/<maintainer>)`.
+- **Company / Brand:** Tecoritham
+- **Founder & Full-Stack AI Engineer:** Mohammad Raees
+- **GitHub:** [@raeeszadah](https://github.com/raeeszadah)
+- **LinkedIn:** [Mohammad Raees](https://www.linkedin.com/in/raeeszaadah)
 
-**License:** MIT. See [LICENSE.md](LICENSE.md) for the full license text.
+## License
+
+This project is licensed under Tecoritham's all-rights-reserved terms. Copyright (c) 2026 Tecoritham. Founded and engineered by Mohammad Raees, Founder & Full-Stack AI Engineer. See [LICENSE](LICENSE) for details.
