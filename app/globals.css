@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-navy: #0F172A;
+    --color-navy-light: #1E293B;
+    --color-navy-muted: #334155;
+    --color-navy-bg: #E8ECF5;
+    --color-primary-blue: #2563EB;
+    --color-primary-blue-dark: #1D4ED8;
+    --color-primary-blue-light: #DBEAFE;
+    --color-mint: #10B981;
+    --color-mint-dark: #059669;
+    --color-mint-light: #D1FAE5;
+    --color-surface-bg: #F8FAFC;
+    --color-surface-card: #FFFFFF;
+    --color-border-default: #E2E8F0;
+    --color-border-strong: #CBD5E1;
+
+    --font-inter: 'Inter', sans-serif;
+    --font-satoshi: 'Satoshi', 'Inter', sans-serif;
+    --font-geist-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+
+    --radius-pill: 9999px;
+    --radius-btn: 8px;
+    --radius-input: 6px;
+    --radius-card: 12px;
+    --radius-modal: 16px;
+
+    --shadow-subtle: rgba(23,33,60,0.05) 0px 1px 2px 0px;
+    --shadow-ring: rgba(23,33,60,0.08) 0px 0px 0px 4px;
+    --shadow-md: rgba(23,33,60,0.10) 0px 10px 15px -3px, rgba(23,33,60,0.10) 0px 4px 6px -4px;
+    --shadow-focus: 0 0 0 3px rgba(37,99,235,0.35);
+  }
+
+  body {
+    background-color: var(--color-surface-bg);
+    color: var(--color-navy);
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+  }
+}
