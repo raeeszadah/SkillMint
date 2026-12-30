@@ -3,11 +3,12 @@
 **Clutter-free career intelligence and job recommendations, built around a hybrid AI pipeline.**
 
 [![Status: In Development](https://img.shields.io/badge/status-in%20development-2563eb)](#current-development-status)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE.md)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](#tech-stack)
 [![React 18](https://img.shields.io/badge/React-18-149eca?logo=react)](#tech-stack)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](#tech-stack)
 
-SkillMint is being developed as a community-focused open-source project for bringing a person's career signals and job-market context into one evidence-oriented view. It is under active development; this repository currently contains a working Next.js UI and backend scaffolding, not a production-ready career analysis service. A license and primary maintainer have not yet been declared in this checkout.
+SkillMint is being developed as a community-focused open-source project for bringing a person's career signals and job-market context into one evidence-oriented view. It is under active development; this repository currently contains a working Next.js UI and backend scaffolding, not a production-ready career analysis service. The project is licensed under the MIT License; a primary maintainer has not yet been identified in this checkout.
 
 ## Overview & Why It Matters
 
@@ -168,4 +169,4 @@ For high-risk changes to authorization, URL fetching, RLS, or prompt constructio
 
 **Primary maintainer:** Not identified in the repository yet. Add the maintainer's name and profile link before publishing, for example: `[Maintainer Name](https://github.com/<maintainer>)`.
 
-**License:** No `LICENSE` file is present in this repository. The project license is therefore not declared here; add the chosen license text before inviting reuse or publishing as an open-source project. No license badge is shown until that is resolved.
+**License:** MIT. See [LICENSE.md](LICENSE.md) for the full license text.
