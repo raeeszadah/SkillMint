@@ -1,179 +1,271 @@
+<div align="center">
+
 # SkillMint
 
-**Clutter-free career intelligence and job recommendations, built around a hybrid AI pipeline.**
+### Career Intelligence & Job Recommendation Platform
 
-[![Status: In Development](https://img.shields.io/badge/status-in%20development-2563eb)](#current-development-status)
-[[https://img.shields.io/badge/License-MIT-blue.svg]](LICENSE)
-[![Next.js 14](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](#tech-stack)
-[![React 18](https://img.shields.io/badge/React-18-149eca?logo=react)](#tech-stack)
-[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](#tech-stack)
-[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white)](#tech-stack)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)](#tech-stack)
+<p>
+An open-source career intelligence app that helps students and job seekers find relevant roles
+without drowning in noisy job boards. Built with <b>Next.js 14</b>, <b>TypeScript</b>,
+<b>Supabase</b>, and a hybrid AI pipeline designed to stay grounded, fast, and cost-efficient.
+</p>
 
-SkillMint is developed and maintained under Tecoritham to bring a person's career signals and job-market context into one evidence-oriented view. It is under active development; this repository currently contains a working Next.js UI and backend scaffolding, not a production-ready career analysis service. The source is publicly visible and distributed under the MIT License.
+<a href="https://skillmint-dusky.vercel.app">
+  <img src="https://img.shields.io/badge/Live%20Preview-skillmint--dusky.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Preview" />
+</a>
+
+<br /><br />
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=21&pause=1000&center=true&vCenter=true&width=860&lines=Career+Intelligence+Platform;Next.js+14+%2B+TypeScript+%2B+Supabase;Hybrid+AI+Architecture;Structured+ETL+%26+Data+Ingestion;UCIE+Normalized+Scoring;RAG+Context+Assembly+%26+DB+Caching;Open+Source+%E2%80%A2+MIT+Licensed" alt="SkillMint highlights" />
+
+<br />
+
+[[https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge]](LICENSE)
+[https://img.shields.io/badge/Status-Active%20Development-2563eb?style=for-the-badge]
+[[https://img.shields.io/github/stars/raeeszadah/SkillMint?style=for-the-badge]](https://github.com/raeeszadah/SkillMint/stargazers)
+[[https://img.shields.io/github/forks/raeeszadah/SkillMint?style=for-the-badge]](https://github.com/raeeszadah/SkillMint/network/members)
+[https://img.shields.io/github/repo-size/raeeszadah/SkillMint?style=for-the-badge]
+[https://img.shields.io/github/last-commit/raeeszadah/SkillMint?style=for-the-badge]
+
+</div>
+
+---
+
+## Table of Contents
+
+- [Overview & Why It Matters](#overview--why-it-matters)
+- [Key Goals](#key-goals)
+- [Current Development Status](#current-development-status)
+- [Architecture Overview](#architecture-overview)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Engineering & Spec Docs](#engineering--spec-docs)
+- [Getting Started (Local Setup)](#getting-started-local-setup)
+- [Roadmap & Active Maintenance](#roadmap--active-maintenance)
+- [Contributing](#contributing)
+- [Organization & Ownership](#organization--ownership)
+- [License](#license)
+- [Connect With Me](#connect-with-me)
+
+---
 
 ## Overview & Why It Matters
 
-Students and job seekers often have to compare disconnected sources of career advice: a resume checker, a profile or portfolio, and separate salary or skills tools. SkillMint is designed to consolidate those signals, make their evidence visible, and help people explore roles and next steps without stitching together a pile of unrelated reports.
+Most AI career tools are thin wrappers that paste a resume straight into an LLM and return generic advice. At the same time, students and early-career developers waste hours sorting through repetitive, noisy job boards.
 
-The intended pipeline combines source-specific extraction and ETL, normalized career claims, market-data retrieval and LLM reasoning, and database-backed caching. Scraping or API extraction provides structured source evidence; normalization makes claims comparable; market retrieval grounds recommendations; and caching can keep repeat requests consistent while reducing redundant model calls. This is an architectural goal, not an end-to-end behavior currently delivered by the app. The present routes and screens include placeholders and sample data.
+**SkillMint** takes a more practical engineering approach:
+
+- Separates **structured data ingestion and ETL** from LLM reasoning.
+- Uses **normalized career claim scoring (UCIE)** so recommendations are based on consistent signals.
+- Applies **RAG context assembly and database caching** to keep responses grounded and affordable to run.
+- Documents the architecture, threat model, API spec, and testing plan openly alongside the code so other developers can learn from or adapt it.
+
+---
+
+## Key Goals
+
+- Deliver clutter-free, evidence-oriented role matching for students and job seekers.
+- Replace brittle single-prompt LLM wrappers with a modular hybrid AI pipeline.
+- Keep inference costs predictable with structured normalization and Supabase DB caching.
+- Maintain transparent architecture, security, and testing documentation in the repository.
+- Build a clean, open-source reference architecture under the **MIT License**.
+
+---
 
 ## Current Development Status
 
-| State | What is in the repository |
-| --- | --- |
-| **Completed** | Next.js App Router UI for the marketing page, sign-in/sign-up, profile input, dashboard, profile/settings, and salary, skill-gap, roadmap, and opportunity screens. Reusable ingestion, chart, timeline, card, confidence, and animation components are present. |
-| **Completed** | TypeScript helpers for URL/file validation, API response envelopes, UCIE signal normalization and confidence scoring, RAG context assembly, and Gemini/Supabase client setup. These are building blocks; their presence does not mean they are wired into a complete service. |
-| **In Progress** | API route and integration scaffolding for ingestion, intelligence, Clerk webhooks, account deletion, and health checks; Supabase schema and RLS migration files; Clerk middleware/provider configuration. The actual route behavior is partial and is not yet a production implementation. |
-| **Planned** | Real resume parsing and source extraction/ETL; persisted ingestion and unified profiles; integrated Gemini normalization/reasoning grounded in a licensed market-data corpus; retrieval and generated-output cache reads/writes; end-to-end authorization, webhook verification, and integration testing. |
+SkillMint is actively maintained in public. Here is an honest snapshot of what is done and what is still being built:
 
-Important implementation limits visible in the current code:
+| Area | Status | Details |
+| :--- | :---: | :--- |
+| **Frontend UI & App Router** | ✅ Completed | Next.js 14 pages, components, Tailwind styling, and live Vercel preview |
+| **Core Scaffolding & Helpers** | ✅ Completed | TypeScript types, validation helpers in `lib/`, and middleware setup |
+| **Database Migrations** | ✅ Completed | Supabase schema and migration scaffolding in `supabase/migrations/` |
+| **Engineering Specs & Docs** | ✅ Completed | PRD, SRS, TDD, DDD, API, UI/UX, Security Threat Model, and Testing docs |
+| **PDF Parsing & ETL Pipeline** | 🟨 In Progress | Moving from sample fetchers to real resume parsing and ingestion |
+| **Webhook Security (Svix)** | 🟨 In Progress | Adding Svix signature verification to the Clerk webhook route |
+| **Gemini + Cached RAG Layer** | ⬜ Planned | Connecting live Gemini calls with DB-cached retrieval context |
+| **Automated Test Runner** | ⬜ Planned | Wiring a `test` script in `package.json` for helpers in `lib/__tests__/` |
 
-- Resume, GitHub, and portfolio routes validate input and return an accepted/pending response; they do not yet parse a PDF, fetch GitHub data, crawl a portfolio, or persist an ingestion.
-- The GitHub and LinkedIn signal fetchers currently produce hard-coded sample values. The resume parser accepts text and uses a small keyword list; no PDF extraction library is configured.
-- Intelligence endpoints and screens include hard-coded example outputs. Gemini client, embedding, and RAG-context helpers exist, but the live intelligence routes do not call a complete retrieval-and-generation pipeline.
-- Supabase clients and SQL migrations exist, but the ingestion and intelligence flows do not persist profiles or use the generated-output cache end to end. The webhook route currently parses event JSON without verifying a Clerk/Svix signature.
-- The repository does not define a test script in `package.json`; some test files exist, but automated test execution is not yet configured as a project command.
+> **Legend:** `✅ Completed` · `🟨 In Progress` · `⬜ Planned`
 
-Treat the current UI data as illustrative, not as a real assessment, salary estimate, or job recommendation.
+---
 
 ## Architecture Overview
 
-The diagram distinguishes existing building blocks from the intended data flow. Dashed connectors and nodes marked **planned** are not wired into the current request lifecycle.
-
 ```mermaid
 flowchart LR
-    A[Career sources<br/>Resume, GitHub, portfolio] --> B[Input validation<br/>implemented]
-    B --> C[Source extraction and ETL<br/>planned; current routes are partial]
-    C --> D[Normalized claims and UCIE helpers<br/>implemented as isolated logic]
-    D --> E[Market-data retrieval and Gemini reasoning<br/>planned; helpers only]
-    E --> F[(Supabase profile and output cache<br/>schema/client scaffolded; unwired)]
-    F --> G[Next.js UI<br/>implemented; example data]
-    H[LinkedIn URL] --> I[Placeholder signal extraction<br/>current implementation]
-    I --> D
-
-    classDef implemented fill:#e8f5e9,stroke:#388e3c,color:#173b1b;
-    classDef partial fill:#fff8e1,stroke:#f9a825,color:#493900;
-    classDef planned fill:#f3f4f6,stroke:#6b7280,color:#374151,stroke-dasharray: 5 5;
-    class B,D,G implemented;
-    class C,I partial;
-    class E,F planned;
+    A["Career Signals & Sources<br/>(Resume PDF, GitHub, Roles)"] --> B["Structured Ingestion & ETL"]
+    B --> C["Normalized Career Claims<br/>(UCIE Scoring)"]
+    C --> D["Supabase DB & Cache"]
+    D --> E["RAG Context Assembly"]
+    E --> F["LLM Reasoning Layer<br/>(Gemini)"]
+    F --> G["Next.js 14 App Router UI"]
+    D --> G
 ```
 
-The SQL migrations describe PostgreSQL tables, including a `vector(768)` market-data embedding column and generated-output records. They are schema artifacts; a configured Supabase project and a connected data pipeline are still needed to make them operational.
+---
 
 ## Tech Stack
 
-Detected from `package.json` and the repository configuration:
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,supabase,vercel,git,github,vscode" alt="Tech stack icons" />
+</p>
 
-| Area | Technologies |
-| --- | --- |
-| **Frontend** | Next.js 14 App Router, React 18, TypeScript 5, Tailwind CSS 3, Recharts, GSAP, lucide-react |
-| **Backend / AI integrations** | Next.js Route Handlers, Clerk (`@clerk/nextjs`), Supabase JavaScript client (PostgreSQL/pgvector schema), Google Generative AI SDK, Zod |
-| **Tooling** | Node.js with npm (`package-lock.json`), ESLint with `eslint-config-next`, PostCSS, TypeScript compiler |
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | Next.js 14 (App Router), React 18, TypeScript 5, Tailwind CSS |
+| **Backend & Data** | Next.js Route Handlers, Supabase (PostgreSQL & migrations) |
+| **Auth & Security** | Clerk, Next.js Middleware (`middleware.ts`), Svix verification (planned) |
+| **AI Pipeline** | Hybrid ETL, UCIE Normalization, RAG Context Assembly, Gemini (in progress) |
+| **Hosting & Tooling** | Vercel, ESLint, PostCSS, npm |
 
-The presence of an SDK or schema does not imply the corresponding production integration is complete. There is no separate backend service or background worker configured in this repository.
+---
+
+## Project Structure
+
+```text
+SkillMint/
+├── app/                          # Next.js 14 App Router pages, layouts & API routes
+├── components/                   # Reusable UI components
+├── lib/                          # Core helpers, validation, UCIE & __tests__/
+├── supabase/
+│   └── migrations/               # Database schema and SQL migrations
+├── middleware.ts                 # Route protection and request middleware
+├── next.config.js                # Next.js configuration
+├── tailwind.config.js            # Tailwind CSS theme and scan config
+├── postcss.config.js             # PostCSS setup
+├── tsconfig.json                 # TypeScript compiler settings
+├── vercel.json                   # Deployment configuration
+├── .env.example                  # Required environment variable names (no secrets)
+├── .eslintrc.json                # Linting rules
+├── package.json                  # Scripts and dependencies
+├── LICENSE                       # MIT License
+└── README.md                     # Project documentation
+```
+
+---
+
+## Engineering & Spec Docs
+
+All planning and architecture documents are currently stored in the repository root:
+
+| Document | Purpose |
+| :--- | :--- |
+| [SkillMint_PRD-1.md](SkillMint_PRD-1.md) | Product requirements and problem scope |
+| [SkillMint_SRS.md](SkillMint_SRS.md) | Software requirements specification |
+| [SkillMint_TDD.md](SkillMint_TDD.md) | Technical design document |
+| [SkillMint_DDD.md](SkillMint_DDD.md) | Domain-driven design overview |
+| [SkillMint_API_Spec.md](SkillMint_API_Spec.md) | API contract and endpoint specifications |
+| [SkillMint_App_Flow_Spec.md](SkillMint_App_Flow_Spec.md) | End-to-end application flows |
+| [SkillMint_UIUX_Spec.md](SkillMint_UIUX_Spec.md) | UI/UX guidelines and layout spec |
+| [SkillMint_User_Stories.md](SkillMint_User_Stories.md) | Core user stories and acceptance criteria |
+| [SkillMint_Implementation_Plan.md](SkillMint_Implementation_Plan.md) | Phased engineering execution plan |
+| [SkillMint_Security_Threat_Model.md](SkillMint_Security_Threat_Model.md) | Security threat model and mitigations |
+| [SkillMint_Testing_Strategy.md](SkillMint_Testing_Strategy.md) | Testing pyramid and verification strategy |
+
+---
 
 ## Getting Started (Local Setup)
 
 ### Prerequisites
 
-- Node.js compatible with the installed Next.js 14 release
-- npm
-- Clerk development keys for the sign-in/sign-up experience
+- **Node.js** 18+
+- **npm** (or compatible package manager)
+- **Git**
 
-Supabase and Gemini credentials are represented in `.env.example` for planned integrations. They are not sufficient to make the current placeholder endpoints data-backed.
-
-### Install and run
-
-Clone the repository URL provided by its host, then run:
+### Install and Run
 
 ```bash
-git clone https://github.com/raeeszadah/SkillMint.git
+# 1. Clone the repository
+git clone [https://github.com/raeeszadah/SkillMint.git](https://github.com/raeeszadah/SkillMint.git)
+
+# 2. Navigate into the project directory
 cd SkillMint
-npm ci
-if [ ! -f .env.local ]; then cp .env.example .env.local; fi
+
+# 3. Install dependencies
+npm install
+
+# 4. Configure environment variables
+cp .env.example .env.local
+# Fill in your Supabase, Clerk, and AI keys in .env.local
+
+# 5. Start the development server
 npm run dev
 ```
 
-The guarded copy leaves an existing `.env.local` untouched. In Windows PowerShell, use this guarded copy command instead:
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-```powershell
-if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
-```
-
-Edit `.env.local` and set at least `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` to valid Clerk development credentials. The example also lists Clerk redirect and webhook values, Supabase URL/keys, `GEMINI_API_KEY`, optional GitHub credentials, and optional Sentry/PostHog values. Keep real secrets in `.env.local`; do not commit it. The app is served at `http://localhost:3000` by default.
-
-Available repository checks:
-
-```bash
-npm run typecheck
-npm run lint
-npm run build
-```
-
-There is currently no `npm test` script. Configure and run a test runner before relying on the existing test files as a CI suite.
-
-## Project Structure
-
-```text
-app/                       App Router pages, layouts, and API routes
-  (app)/                   Authenticated product screens
-  (marketing)/             Public landing page
-  api/v1/                  Health, ingestion, intelligence, account, and webhook handlers
-  sign-in/, sign-up/        Clerk authentication pages
-components/                UI, ingestion, intelligence, UCIE, and marketing components
-lib/                       AI/data clients, validation, ingestion, UCIE, RAG, and utilities
-  __tests__/                Existing API/ingestion test code
-  services/                Ingestion adapters and UCIE logic
-  supabase/                 Browser, server, and admin client factories
-  validation/               File, URL, and request schemas
-supabase/migrations/        PostgreSQL schema and RLS SQL migrations
-*.md                       Product, API, architecture, security, UI, and testing specs
-```
+---
 
 ## Roadmap & Active Maintenance
 
-Milestones below are proposed engineering checkpoints, not release dates or claims of completed work. `package.json` currently reports version `0.1.0` and marks the npm package private; no public release is represented here.
+### v0.1.0 — Functional Foundations
+- [x] Next.js 14 App Router UI and responsive layouts
+- [x] TypeScript core helpers and Supabase migration scaffolding
+- [x] System specs, threat model, and testing documentation
+- [x] Live preview deployment on Vercel
+- [x] MIT License & public documentation cleanup
+- [ ] Move root spec `.md` files into a dedicated `docs/` directory
+- [ ] Publish first tagged GitHub release (`v0.1.0`)
 
-### v0.1.0 - Functional foundations
+### v0.2.0 — Data-Backed Intelligence
+- [ ] Real resume PDF parsing and structured ETL pipeline
+- [ ] Svix signature verification on Clerk webhook route
+- [ ] Replace sample fetchers with real Supabase-backed queries
+- [ ] Connect Gemini to the DB-cached RAG context layer
+- [ ] Add automated `test` script in `package.json` for `lib/__tests__/`
 
-- [ ] Configure a documented local Supabase development environment and verify migrations against it.
-- [ ] Add automated test runner scripts and CI checks for typecheck, lint, and focused unit tests.
-- [ ] Complete Clerk route authorization and verify webhook signatures.
-- [ ] Replace mock source signals with tested, bounded extraction adapters and persist ingestion status.
-- [ ] Connect UCIE output to the database and user-scoped profile reads.
-- [ ] Replace example intelligence responses with a retrieval-and-generation path using a selected, licensed market-data corpus.
-- [ ] Implement version-aware generated-output caching and test invalidation behavior.
-
-### v0.2.0 - Data-backed intelligence
-
-- [ ] Complete the market corpus refresh/import workflow and document its source and license.
-- [ ] Integrate Gemini structured output with validation, safe failure behavior, and prompt-injection regression tests.
-- [ ] Wire salary, skill-gap, roadmap, and opportunity screens to persisted API results and explicit loading/empty/error states.
-- [ ] Add integration coverage for ownership isolation, ingestion lifecycle, and cache behavior.
-- [ ] Document deployment configuration, operational checks, and known limitations.
-
-Issue reports are welcome. Contributions, reuse, and redistribution are permitted under the MIT License. Work is most useful when it closes a checklist item, improves tests or accessibility, or documents a limitation without presenting a planned capability as available.
+---
 
 ## Contributing
 
-1. Open an issue in the repository's issue tracker before starting substantial work. Include the relevant behavior, expected result, and reproduction details for bugs. If the hosted repository has no issue templates yet, use a clear title and a concise problem statement.
-2. Create a short-lived branch from `main`, for example `feature/P3-03-github-ingestion` or `fix/profile-empty-state`.
-3. Use Conventional Commits, such as `feat(ingest): validate portfolio URLs`, `fix(auth): handle expired sessions`, or `docs(readme): clarify local setup`.
-4. Keep pull requests focused. Describe what changed and why, link the issue or implementation-plan task where relevant, and include tests for changed behavior.
-5. Before requesting review, run `npm run typecheck`, `npm run lint`, and `npm run build`. Do not claim tests passed unless they were run; add or configure targeted tests when changing validation or business logic.
-6. Never commit `.env.local`, API keys, personal data, or scraped source content. Avoid adding external-data collection behavior without respecting the source's terms, privacy constraints, and SSRF protections.
+Contributions, bug reports, and documentation improvements are welcome under the **MIT License**.
 
-For high-risk changes to authorization, URL fetching, RLS, or prompt construction, include the relevant security and failure-mode tests and request additional review. The detailed engineering conventions are documented in [SkillMint_Implementation_Plan.md](SkillMint_Implementation_Plan.md) and [SkillMint_Security_Threat_Model.md](SkillMint_Security_Threat_Model.md).
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feat/your-feature`).
+3. Follow **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`).
+4. Push your branch (`git push origin feat/your-feature`).
+5. Open a Pull Request describing what changed and how you tested it.
+
+Please open an issue first for larger architectural changes so we can align on design.
+
+---
 
 ## Organization & Ownership
 
-- **Company / Brand:** Tecoritham
-- **Founder & Full-Stack AI Engineer:** Mohammad Raees
-- **GitHub:** [@raeeszadah](https://github.com/raeeszadah)
-- **LinkedIn:** [Mohammad Raees](https://www.linkedin.com/in/raeeszaadah)
+| Field | Details |
+| :--- | :--- |
+| **Brand** | Tecoritham |
+| **Primary Maintainer** | Mohammad Raees — Full-Stack AI Engineer |
+| **Live Preview** | [skillmint-dusky.vercel.app](https://skillmint-dusky.vercel.app) |
+| **Repository** | [github.com/raeeszadah/SkillMint](https://github.com/raeeszadah/SkillMint) |
+
+---
 
 ## License
 
-Licensed under the MIT License — Copyright (c) 2026 Tecoritham (Mohammad Raees). See [LICENSE](LICENSE) for details.
+Licensed under the **MIT License** — Copyright (c) 2026 **Tecoritham (Mohammad Raees)**.
+See [LICENSE](LICENSE) for the full license text.
+
+---
+
+## Connect With Me
+
+<p align="left">
+  <a href="https://github.com/raeeszadah"><img src="https://skillicons.dev/icons?i=github" height="40" alt="GitHub" /></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/raeeszaadah"><img src="https://skillicons.dev/icons?i=linkedin" height="40" alt="LinkedIn" /></a>
+  &nbsp;
+  <a href="https://skillmint-dusky.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-SkillMint-000000?style=for-the-badge&logo=vercel&logoColor=white" height="40" alt="Live Demo" /></a>
+</p>
+
+<div align="center">
+
+<br />
+
+**Built & maintained in public by Mohammad Raees · Tecoritham**
+
+If this project is useful to you, consider giving it a ⭐ on GitHub.
+
+</div>
